@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system: professional glass UI, distinct fonts & shapes. Colors in HSL. */
+
+@layer base {
+  :root {
+    /* Deep Emerald Theme */
+    /* Background: Dark Navy-Teal (#001F1F) -> 180 100% 6% */
+    --background: 180 100% 6%;
+    /* Foreground: Soft Mint-White (#E0F2F1) -> 178 45% 91% */
+    --foreground: 178 45% 91%;
+
+    /* Card: Glassmorphism (handled in components mostly, but setting base) */
+    --card: 180 100% 6%;
+    --card-foreground: 178 45% 91%;
+
+    --popover: 180 100% 4%;
+    --popover-foreground: 178 45% 91%;
+
+    /* Primary: Vibrant Cyan (#05FFD2) -> 169 100% 51% */
+    --primary: 169 100% 51%;
+    --primary-foreground: 180 100% 6%;
+
+    /* Secondary: Darker Teal/Green */
+    --secondary: 174 100% 12%;
+    --secondary-foreground: 178 45% 91%;
+
+    /* Muted */
+    --muted: 174 50% 15%;
+    --muted-foreground: 170 30% 60%;
+
+    /* Accent: Bright Cyan/Green for hover */
+    --accent: 169 100% 20%;
+    --accent-foreground: 169 100% 51%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Border/Input/Ring */
+    /* Borders should be subtle white/mint */
+    --border: 178 45% 91%;
+    --input: 178 45% 91%;
+    --ring: 169 100% 51%;
+
+    --success: 142 72% 38%;
+    --success-foreground: 0 0% 98%;
+
+    --radius: 2rem;
+    --radius-sm: 0.75rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+    --radius-2xl: 2.5rem;
+
+    --sidebar-background: 180 100% 5%;
+    --sidebar-foreground: 178 45% 91%;
+    --sidebar-primary: 169 100% 51%;
+    --sidebar-primary-foreground: 180 100% 6%;
+    --sidebar-accent: 174 100% 12%;
+    --sidebar-accent-foreground: 178 45% 91%;
+    --sidebar-border: 178 20% 20%;
+    --sidebar-ring: 169 100% 51%;
+    --sidebar: 180 100% 5%;
+
+    --font-sans: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    /* Glass Vars */
+    --glass-bg: 180 100% 6% / 0.2;
+    --glass-border: 178 45% 91% / 0.1;
+    --glass-shadow: 169 100% 51% / 0.05;
+  }
+
+  .dark {
+    /* Same as root for now, ensuring dark mode consistency */
+    --background: 180 100% 6%;
+    --foreground: 178 45% 91%;
+    --card: 180 100% 6%;
+    --card-foreground: 178 45% 91%;
+    --popover: 180 100% 4%;
+    --popover-foreground: 178 45% 91%;
+    --primary: 169 100% 51%;
+    --primary-foreground: 180 100% 6%;
+    --secondary: 174 100% 12%;
+    --secondary-foreground: 178 45% 91%;
+    --muted: 174 50% 15%;
+    --muted-foreground: 170 30% 60%;
+    --accent: 169 100% 20%;
+    --accent-foreground: 169 100% 51%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 178 45% 91%;
+    --input: 178 45% 91%;
+    --ring: 169 100% 51%;
+
+    --glass-bg: 180 100% 6% / 0.2;
+    --glass-border: 178 45% 91% / 0.1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    @apply uppercase tracking-wider;
+    /* Futuristic header style */
+  }
+}
+
+/* Glass surfaces */
+@layer components {
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: 0 4px 24px hsl(var(--glass-shadow));
+  }
+
+  .glass-subtle {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Full-page moving gradient background */
+@keyframes gradient-move {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.app-surface {
+  background: radial-gradient(circle at 50% 0%, hsl(169 100% 51% / 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 0% 50%, hsl(169 100% 51% / 0.1) 0%, transparent 50%),
+    hsl(180 100% 6%);
+  min-height: 100vh;
+  /* Add a subtle texture or noise if needed, but keeping it clean for now */
+}
+
+.dark .app-surface {
+  background: radial-gradient(circle at 50% 0%, hsl(169 100% 51% / 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 0% 50%, hsl(169 100% 51% / 0.1) 0%, transparent 50%),
+    hsl(180 100% 6%);
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .app-surface,
+  .dark .app-surface {
+    animation: none;
+  }
+}
